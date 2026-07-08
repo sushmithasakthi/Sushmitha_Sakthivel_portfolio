@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sushmitha Sakthivel — Java Backend Developer</title>
+<meta name="description" content="Sushmitha Sakthivel — entry-level Java Backend Developer specializing in Spring Boot, REST APIs, SQL, and Microservices.">
+<meta name="theme-color" content="#F7F6F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232F5D62'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='600' fill='%23F7F6F3' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F6F3;
+    --surface:#FFFFFF;
+    --ink:#1B1E22;
+    --slate:#5B6168;
+    --accent:#2F5D62;
+    --accent-soft:#E6EEEC;
+    --line:#E3E1DB;
+    --radius:8px;
+    --shadow-sm:0 1px 3px rgba(27,30,34,0.06);
+    --shadow-md:0 8px 20px -6px rgba(27,30,34,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter',sans-serif; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Newsreader',serif; font-weight:600; margin:0; letter-spacing:-0.01em; color:var(--ink);}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:840px; margin:0 auto; padding:0 28px;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+
+  /* NAV */
+  header{position:sticky; top:0; z-index:20; background:rgba(247,246,243,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0;}
+  .logo{font-size:14px; color:var(--ink); font-weight:600; font-family:'Newsreader',serif;}
+  .navlinks{display:flex; gap:26px; font-size:13.5px; color:var(--slate);}
+  .navlinks a{border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .15s ease, color .15s ease;}
+  .navlinks a:hover{color:var(--ink); border-color:var(--accent);}
+  .navtoggle{display:none; background:none; border:none; cursor:pointer; padding:4px;}
+  .navtoggle span, .navtoggle span::before, .navtoggle span::after{content:''; display:block; width:20px; height:2px; background:var(--ink); position:relative; transition:.2s;}
+  .navtoggle span::before{position:absolute; top:-6px;}
+  .navtoggle span::after{position:absolute; top:6px;}
+
+  /* HERO */
+  .hero{padding:64px 0 56px;}
+  .hero .eyebrow{font-size:12.5px; color:var(--accent); margin-bottom:16px; display:flex; align-items:center; gap:8px;}
+  .hero .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--accent);}
+  .hero h1{font-size:clamp(30px,4.6vw,44px); line-height:1.2; max-width:16ch;}
+  .hero p.sub{margin-top:20px; font-size:16.5px; color:var(--slate); max-width:58ch;}
+  .hero-cta{margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{padding:11px 20px; border-radius:var(--radius); font-size:14px; font-weight:500; border:1px solid var(--ink); transition:background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; display:inline-block;}
+  .btn.primary{background:var(--ink); color:var(--bg);}
+  .btn.primary:hover{background:var(--accent); border-color:var(--accent); transform:translateY(-1px);}
+  .btn.ghost{border-color:var(--line); color:var(--ink); background:var(--surface);}
+  .btn.ghost:hover{border-color:var(--ink); transform:translateY(-1px);}
+
+  /* SECTIONS */
+  .section{padding:52px 0; border-top:1px solid var(--line);}
+  .eyebrow{font-size:11.5px; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{content:''; width:20px; height:1px; background:var(--accent); display:inline-block;}
+  .section h2{font-size:24px; margin-bottom:24px;}
+
+  /* ABOUT */
+  .about p{color:var(--slate); margin:0 0 14px; max-width:70ch;}
+
+  /* SKILLS */
+  .skill-group{margin-bottom:20px;}
+  .skill-group-label{font-size:12px; color:var(--slate); margin-bottom:10px; text-transform:uppercase; letter-spacing:.04em;}
+  .stack{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink);
+    background:var(--surface); border:1px solid var(--line);
+    padding:6px 12px; border-radius:6px; display:inline-flex; align-items:center; gap:7px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .tag:hover{border-color:var(--accent); background:var(--accent-soft);}
+  .tag-icon{width:14px; height:14px; object-fit:contain; flex-shrink:0;}
+
+  .tech-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:10px; margin-top:8px;}
+  .tech-card{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:14px 6px; background:var(--surface); border:1px solid var(--line); border-radius:8px; transition:border-color .15s ease, transform .15s ease;}
+  .tech-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .tech-card img{width:26px; height:26px; object-fit:contain;}
+  .tech-card span{font-size:10.5px; color:var(--slate); font-family:'IBM Plex Mono',monospace; text-align:center;}
+
+  /* PROJECTS */
+  .project{border:1px solid var(--line); border-radius:var(--radius); padding:24px; margin-bottom:16px; background:var(--surface); box-shadow:var(--shadow-sm); transition:border-color .18s ease, box-shadow .18s ease;}
+  .project:hover{border-color:var(--accent); box-shadow:var(--shadow-md);}
+  .project-top{display:flex; align-items:center; gap:12px; margin-bottom:4px;}
+  .project-icon{width:28px; height:28px; flex-shrink:0;}
+  .project-path{font-size:12px; color:var(--slate);}
+  .project h3{font-size:18px; margin:8px 0 10px;}
+  .project ul{margin:0 0 14px; padding-left:18px; color:var(--slate); font-size:14.5px;}
+  .project li{margin-bottom:6px;}
+  .project-links{display:flex; gap:16px; font-size:13.5px; margin-top:14px;}
+  .project-links a{color:var(--accent); border-bottom:1px solid transparent; transition:border-color .15s ease;}
+  .project-links a:hover{border-color:var(--accent);}
+
+  /* TIMELINE */
+  .timeline{border-left:1px solid var(--line); padding-left:24px;}
+  .tl-item{position:relative; padding-bottom:24px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:''; position:absolute; left:-29px; top:4px; width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft);}
+  .tl-date{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--slate);}
+  .tl-role{font-size:15.5px; margin:4px 0 4px; font-weight:600; font-family:'Newsreader',serif;}
+  .tl-item p{color:var(--slate); margin:0; font-size:14px;}
+
+  /* CERTS + ACHIEVEMENTS */
+  .pill-list{display:flex; flex-direction:column; gap:9px; margin:0; padding:0;}
+  .pill-list li{list-style:none; border:1px solid var(--line); border-radius:var(--radius); padding:11px 15px; font-size:14px; color:var(--ink); background:var(--surface);}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:36px;}
+
+  /* CONTACT */
+  .contact{background:var(--surface); border-radius:12px; padding:44px; text-align:center; border:1px solid var(--line);}
+  .contact h2{font-size:23px; margin-bottom:10px;}
+  .contact p{color:var(--slate); margin-bottom:24px;}
+  .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; font-size:13.5px;}
+  .contact-links a{padding:10px 16px; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg); transition:border-color .15s ease, background .15s ease, transform .15s ease;}
+  .contact-links a:hover{border-color:var(--accent); background:var(--accent-soft); transform:translateY(-1px);}
+
+  footer{padding:24px 0 36px; text-align:center; font-size:12px; color:var(--slate);}
+
+  .reveal{opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:720px){
+    .two-col{grid-template-columns:1fr;}
+    .contact{padding:32px 20px;}
+    .navlinks{position:absolute; top:100%; left:0; right:0; background:var(--bg); flex-direction:column; gap:0; border-bottom:1px solid var(--line); max-height:0; overflow:hidden; transition:max-height .25s ease;}
+    .navlinks.open{max-height:300px;}
+    .navlinks a{padding:14px 28px; border-top:1px solid var(--line);}
+    .navtoggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">Sushmitha Sakthivel</div>
+      <button class="navtoggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      <div class="navlinks" id="navLinks">
+        <a href="#skills">Skills</a>
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="Sushmitha_Sakthivel_Resume_Improved.pdf" download>Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="eyebrow mono"><span class="dot"></span>open to entry-level opportunities</div>
+  <h1>Java Backend Developer, early in career, ready to build.</h1>
+  <p class="sub">Hello! I'm Sushmitha Sakthivel. I build RESTful APIs and microservices with Spring Boot, and I care about writing code that's tested, documented, and easy for a team to pick up.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn primary">View my projects</a>
+    <a href="Sushmitha_Sakthivel_Resume_Improved.pdf" class="btn ghost" download>Download resume ↓</a>
+    <a href="#contact" class="btn ghost">Get in touch</a>
+  </div>
+</section>
+
+<section class="section wrap reveal" id="skills">
+  <div class="eyebrow mono">about &amp; skills</div>
+  <h2>What I work with</h2>
+  <div class="about">
+    <p>Entry-level software engineer with strong foundations in Core Java and Spring Boot, building RESTful APIs and microservices using Agile practices across the full software development life cycle.</p>
+    <p>Comfortable translating requirements into working backend systems, validating API behavior through manual and tool-based testing, and documenting my work clearly for a team.</p>
+  </div>
+
+  <div class="skill-group" style="margin-top:28px;">
+    <div class="skill-group-label mono">languages</div>
+    <div class="stack">
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" loading="lazy">Java</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo" loading="lazy">Python</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C logo" loading="lazy">C</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ logo" loading="lazy">C++</span>
+    </div>
+  </div>
+  <div class="skill-group">
+    <div class="skill-group-label mono">backend</div>
+    <div class="stack">
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot logo" loading="lazy">Spring Boot</span>
+      <span class="tag">REST APIs</span><span class="tag">JDBC</span><span class="tag">Microservices</span>
+    </div>
+  </div>
+  <div class="skill-group">
+    <div class="skill-group-label mono">core concepts</div>
+    <div class="stack">
+      <span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">System Design</span><span class="tag">SDLC</span>
+    </div>
+  </div>
+  <div class="skill-group">
+    <div class="skill-group-label mono">data &amp; tools</div>
+    <div class="stack">
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy">MySQL</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="SQL Server logo" loading="lazy">SQL Server</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git logo" loading="lazy">Git</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman logo" loading="lazy">Postman</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" alt="Maven logo" loading="lazy">Maven</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux logo" loading="lazy">Linux</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS logo" loading="lazy">AWS</span>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;">
+    <div class="skill-group-label mono">tech stack at a glance</div>
+    <div class="tech-grid">
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" loading="lazy"><span>Java</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot logo" loading="lazy"><span>Spring Boot</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy"><span>MySQL</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="SQL Server logo" loading="lazy"><span>SQL Server</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman logo" loading="lazy"><span>Postman</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git logo" loading="lazy"><span>Git</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS logo" loading="lazy"><span>AWS</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux logo" loading="lazy"><span>Linux</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" alt="Maven logo" loading="lazy"><span>Maven</span></div>
+      <div class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo" loading="lazy"><span>Python</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap reveal" id="work">
+  <div class="eyebrow mono">selected work</div>
+  <h2>Projects</h2>
+
+  <div class="project">
+    <div class="project-top">
+      <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="#2F5D62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+      <div class="project-path mono">~/projects/url-shortener</div>
+    </div>
+    <h3>Microservices-Integrated URL Shortener System</h3>
+    <ul>
+      <li>Gathered functional requirements and translated them into a Spring Boot REST API design for link generation and redirection, following Agile sprint cycles.</li>
+      <li>Implemented hashing-based unique ID generation and optimized database design for fast, scalable lookups.</li>
+      <li>Validated API endpoints using Postman test suites, documenting test cases and results for regression coverage.</li>
+    </ul>
+    <div class="stack">
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" loading="lazy">Java</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot logo" loading="lazy">Spring Boot</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy">MySQL</span>
+      <span class="tag">REST APIs</span>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/sushmithasakthi/url-shortener" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-top">
+      <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="#2F5D62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2Z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+      <div class="project-path mono">~/projects/emi-billing-system</div>
+    </div>
+    <h3>EMI-Based Billing System (Microservices Hospital Management)</h3>
+    <ul>
+      <li>Collaborated with team members to gather billing workflow requirements and designed REST API specifications for EMI-based payment processing.</li>
+      <li>Built backend services using Spring Boot, integrating data exchange between billing and patient management modules.</li>
+      <li>Automated billing workflows, improving efficiency and reducing manual effort by 40%; documented system design and test outcomes for team review.</li>
+    </ul>
+    <div class="stack">
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" loading="lazy">Java</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot logo" loading="lazy">Spring Boot</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy">MySQL</span>
+      <span class="tag">REST APIs</span>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/sushmithasakthi/EMIhmssystem_microservice" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-top">
+      <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="#2F5D62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <div class="project-path mono">~/projects/email-classifier-ml</div>
+    </div>
+    <h3>Email Classification System using Machine Learning</h3>
+    <ul>
+      <li>Developed a machine learning model achieving 95% accuracy for spam email classification.</li>
+      <li>Implemented preprocessing pipelines and integrated a database for efficient data handling, and documented model performance through structured test reports.</li>
+    </ul>
+    <div class="stack">
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo" loading="lazy">Python</span>
+      <span class="tag">Machine Learning</span>
+      <span class="tag"><img class="tag-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy">MySQL</span>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/sushmithasakthi/Email_spam_classifier" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap reveal" id="experience">
+  <div class="eyebrow mono">experience</div>
+  <h2>Internship</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date mono">Jul 2025</div>
+      <div class="tl-role">VLSI Frontend Intern — National Institute of Technology, Tiruchirappalli</div>
+      <p>Worked on RTL design concepts and frontend VLSI fundamentals; gained hands-on exposure to structured simulation and verification workflows.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap reveal" id="education">
+  <div class="eyebrow mono">education</div>
+  <h2>Academic background</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date mono">2022 — 2026</div>
+      <div class="tl-role">B.E., Electronics and Communication Engineering</div>
+      <p>University College of Engineering (BIT Campus), Anna University, Trichy — CGPA 7.9 / 10</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date mono">Higher Secondary</div>
+      <div class="tl-role">St. Joseph's Girls Higher Secondary School</div>
+      <p>Percentage: 89.97%</p>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:36px;">
+    <div>
+      <div class="skill-group-label mono">certifications</div>
+      <ul class="pill-list">
+        <li>Spring Boot Microservices &amp; Spring Cloud — Udemy</li>
+        <li>Cybersecurity and the Internet of Things — Coursera</li>
+        <li>IBM Cognos Analytics — Naan Mudhalvan</li>
+      </ul>
+    </div>
+    <div>
+      <div class="skill-group-label mono">achievements</div>
+      <ul class="pill-list">
+        <li>Solved 200+ problems on LeetCode focusing on Data Structures and Algorithms</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap reveal" id="contact">
+  <div class="contact">
+    <h2>Let's work together</h2>
+    <p>Open to entry-level software engineering roles, internships, and backend development opportunities.</p>
+    <div class="contact-links mono">
+      <a href="mailto:sushmithasakthivel5@gmail.com">sushmithasakthivel5@gmail.com</a>
+      <a href="tel:+917339644619">+91-7339644619</a>
+      <a href="https://www.linkedin.com/in/sushmitha-sakthivel-910261249" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sushmithasakthi" target="_blank" rel="noopener">GitHub</a>
+      <a href="Sushmitha_Sakthivel_Resume_Improved.pdf" download>Resume ↓</a>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">© 2026 Sushmitha Sakthivel.</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.1});
+  revealEls.forEach(el=>io.observe(el));
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', ()=>{
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=> navLinks.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
